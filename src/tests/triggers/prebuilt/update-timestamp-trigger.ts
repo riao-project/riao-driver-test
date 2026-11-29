@@ -11,7 +11,7 @@ import { UpdateTimestampTrigger } from '@riao/dbal/triggers/prebuilt';
 export const updateTimestampTrigger = (di: TestDependencies) =>
 	describe('UpdateTimestampTrigger', () => {
 		let db: Database;
-		const table = 'update_timestamp_trigger';
+		const table = 'updated_at_trigger';
 		let trigger: UpdateTimestampTrigger;
 
 		beforeAll(async () => {
