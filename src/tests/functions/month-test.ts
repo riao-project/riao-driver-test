@@ -11,7 +11,7 @@ import { TestDependencies } from '../../dependency-injection';
 interface MonthTestRecord {
 	id: number;
 	name: string;
-	create_timestamp: string | Date;
+	created_at: string | Date;
 }
 
 export const monthTest = (di: TestDependencies) =>
@@ -36,7 +36,7 @@ export const monthTest = (di: TestDependencies) =>
 						type: ColumnType.TEXT,
 					},
 					{
-						name: 'create_timestamp',
+						name: 'created_at',
 						type: ColumnType.TIMESTAMP,
 						default: DatabaseFunctions.currentTimestamp(),
 					},
@@ -47,9 +47,9 @@ export const monthTest = (di: TestDependencies) =>
 
 			await repo.insert({
 				records: [
-					{ name: 'First', create_timestamp: '2024-02-03 07:32:35' },
-					{ name: 'Second', create_timestamp: '2023-06-07 06:45:45' },
-					{ name: 'Third', create_timestamp: '2022-04-05 02:15:23' },
+					{ name: 'First', created_at: '2024-02-03 07:32:35' },
+					{ name: 'Second', created_at: '2023-06-07 06:45:45' },
+					{ name: 'Third', created_at: '2022-04-05 02:15:23' },
 				],
 			});
 		});
@@ -60,7 +60,7 @@ export const monthTest = (di: TestDependencies) =>
 					'name',
 					{
 						query: DatabaseFunctions.month(
-							columnName('create_timestamp')
+							columnName('created_at')
 						),
 						as: 'month',
 					},
@@ -77,7 +77,7 @@ export const monthTest = (di: TestDependencies) =>
 					'name',
 					{
 						query: DatabaseFunctions.month(
-							columnName('create_timestamp')
+							columnName('created_at')
 						),
 						as: 'month',
 					},

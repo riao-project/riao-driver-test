@@ -11,13 +11,13 @@ import { TestDependencies } from '../../../dependency-injection';
 export const updateTimestampColumnTest = (di: TestDependencies) =>
 	describe('Column Pack - UpdateTimestampColumnTest', () => {
 		let db: Database;
-		const table = 'update_timestamp_column_test';
+		const table = 'updated_at_column_test';
 
 		beforeAll(() => {
 			db = di.db();
 		});
 
-		it('can create an update_timestamp column', async () => {
+		it('can create an updated_at column', async () => {
 			await db.getDataDefinitionRepository().createTable({
 				name: table,
 				columns: [
@@ -43,8 +43,8 @@ export const updateTimestampColumnTest = (di: TestDependencies) =>
 
 			const record = await repo.findById(1);
 
-			const createdAt = new Date(record.create_timestamp).getTime();
-			const updatedAt = new Date(record.update_timestamp).getTime();
+			const createdAt = new Date(record.created_at).getTime();
+			const updatedAt = new Date(record.updated_at).getTime();
 			const diffSec = (updatedAt - createdAt) / 1000;
 
 			expect(record.name).toBe('test2');
