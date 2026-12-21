@@ -36,6 +36,7 @@ export async function createQueryTestData(
 
 	const userRepo = db.getQueryRepository<User>({
 		table: 'query_test',
+		identifiedBy: 'myid',
 	});
 
 	await userRepo.insert({
