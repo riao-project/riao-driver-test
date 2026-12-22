@@ -31,6 +31,9 @@ import { textTest } from './text/text-test';
 // UUID types
 import { uuidTest } from './uuid/uuid-test';
 
+// JSON types
+import { jsonTest } from './json/json-test';
+
 export function columnTypesTest(di: TestDependencies) {
 	// Binary types
 	blobTest(di);
@@ -61,4 +64,7 @@ export function columnTypesTest(di: TestDependencies) {
 
 	// UUID types
 	uuidTest(di);
+
+	// JSON types
+	jsonTest(di);
 }
