@@ -38,9 +38,6 @@ export const jsonTest = (di: TestDependencies) =>
 
 			const records = await db.query.find({ table });
 
-			// console.log('typeof returned: ', typeof records[0].json_val);
-			// console.log('returned: ', records[0].json_val);
-
 			let returnedObj;
 			if (typeof records[0].json_val === 'string') {
 				returnedObj = JSON.parse(records[0].json_val);
